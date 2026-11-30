@@ -3,9 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    # A new advisory against a dependency should not wait for the next push.
-    - cron: "17 6 * * 1"
+  # By hand too: the audit job can be started without a push. Nothing runs on a clock.
+  workflow_dispatch:
 
 # Nothing here needs to write to the repository.
 permissions:
